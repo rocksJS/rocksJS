@@ -3,3 +3,5 @@
 </div>
 
 [Играть в Tank Souls](https://rocksjs.github.io/Tank-souls-beta/)
+[Играть в Hearted](https://rocksjs.github.io/Hearted/)
+
