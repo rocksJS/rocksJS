@@ -8,7 +8,7 @@
 
 ---
 
-<a href="https://rocksjs.github.io/my-year-in-data/">
-  <img src="my-year-in-data.svg" alt="My Year in Data — Open" width="100%">
+<a href="https://fuckbody.online/">
+  <img src="my-year-in-data.svg" alt="My Year in Data - Open" width="100%">
 </a>
 
