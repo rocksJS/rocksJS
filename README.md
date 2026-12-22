@@ -8,15 +8,7 @@
 
 ---
 
-## My Year in Data
-
 <a href="https://rocksjs.github.io/my-year-in-data/">
-  <img src="my-year-in-data-2026.svg" alt="My Year in Data — 2026. Нажмите, чтобы открыть интерактивный круг" width="100%">
+  <img src="my-year-in-data.svg" alt="My Year in Data — Open" width="100%">
 </a>
-
-<div align="center">
-<a href="https://rocksjs.github.io/my-year-in-data/"><b>Открыть интерактивный круг →</b></a>
-<br>
-<sub>365 дней · 17 520 получасов · нажмите на ячейку, чтобы изменить категорию</sub>
-</div>
 

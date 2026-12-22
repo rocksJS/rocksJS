@@ -1,0 +1,45 @@
+name: Update My Year in Data profile card
+
+on:
+  schedule:
+    # Каждый день в 00:05 UTC (03:05 МСК): карточка становится актуальной на новую дату.
+    - cron: "5 0 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/profile-card.mjs"
+      - ".github/workflows/update-year-card.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-year-card
+  cancel-in-progress: true
+
+jobs:
+  update-card:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Regenerate the year ring for today
+        run: node scripts/profile-card.mjs
+
+      - name: Commit updated card
+        run: |
+          if [ -z "$(git status --porcelain -- my-year-in-data.svg)" ]; then
+            echo "Card is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add my-year-in-data.svg
+          git commit -m "Update year card for $(TZ=Europe/Moscow date +%F)"
+          git push
